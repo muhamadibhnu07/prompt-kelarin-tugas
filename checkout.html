@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout Prompt Kelarin Tugas</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="images/logo-mark.png">
+<style>
+  :root{--olive:#5E7F00;--olive-dark:#455D00;--olive-soft:#EEF3DC;--lime:#B7DC4B;--ink:#111;--muted:#555;--line:#DDE3CC;--bg:#F6F8EE;--paper:#fff;--red:#C0141C;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);}
+  body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;}
+  .wrap{max-width:560px;margin:0 auto;padding:0 20px;}
+
+  .demo{background:var(--ink);color:#fff;text-align:center;font-size:13px;font-weight:700;padding:9px 16px;}
+  .demo b{color:var(--lime);}
+
+  .top{background:linear-gradient(180deg,#E7EFCB 0%,var(--bg) 100%);padding:22px 0 8px;}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:16px;}
+  .brand img{width:38px;height:38px;border-radius:10px;border:2px solid var(--ink);background:#fff;}
+  .back{font-size:14px;font-weight:800;color:var(--olive-dark);text-decoration:underline;}
+  .secure{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);}
+
+  h1{font-size:clamp(24px,6.5vw,30px);font-weight:900;letter-spacing:-.3px;margin:18px 0 6px;line-height:1.2;}
+  .sub{color:#3F4538;margin:0 0 22px;font-size:16px;}
+
+  .card{background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:0 10px 26px rgba(17,17,17,.10);margin-bottom:18px;overflow:hidden;}
+  .card-h{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:2px solid var(--ink);font-weight:900;font-size:16px;}
+  .step{width:28px;height:28px;border-radius:8px;background:var(--olive);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 28px;}
+  .card-b{padding:18px;}
+
+  .product{display:flex;gap:14px;align-items:center;margin-bottom:14px;}
+  .product img{width:86px;height:86px;object-fit:cover;border-radius:12px;border:2px solid var(--ink);flex:0 0 86px;background:var(--olive-soft);}
+  .product h2{font-size:18px;margin:0 0 4px;line-height:1.25;}
+  .product p{margin:0;font-size:14px;color:var(--muted);}
+
+  .items{list-style:none;margin:0;padding:0;}
+  .items li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;}
+  .items li:last-child{border-bottom:0;}
+  .items .v{color:var(--muted);white-space:nowrap;text-decoration:line-through;}
+  .chk{color:var(--olive);font-weight:900;margin-right:6px;}
+
+  label{display:block;font-weight:800;font-size:14px;margin:0 0 6px;}
+  .field{margin-bottom:14px;}
+  input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);}
+  input:focus{outline:3px solid var(--lime);outline-offset:1px;}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:5px;}
+  .err{font-size:13px;color:var(--red);font-weight:700;margin-top:5px;display:none;}
+  .field.bad input{border-color:var(--red);}
+  .field.bad .err{display:block;}
+
+  .pay{display:grid;gap:10px;}
+  .opt{position:relative;display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fff;}
+  .opt input{position:absolute;opacity:0;pointer-events:none;}
+  .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);flex:0 0 20px;display:inline-flex;align-items:center;justify-content:center;}
+  .opt input:checked ~ .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--olive);}
+  .opt:has(input:checked){border-color:var(--ink);background:var(--olive-soft);box-shadow:0 4px 0 var(--ink);}
+  .opt:has(input:focus-visible){outline:3px solid var(--lime);outline-offset:2px;}
+  .opt b{display:block;font-size:15px;}
+  .opt{font-weight:400;margin:0;}
+  .opt span.d{font-size:13px;color:var(--muted);}
+
+  .sum{width:100%;border-collapse:collapse;font-size:15px;}
+  .sum td{padding:8px 0;}
+  .sum td:last-child{text-align:right;white-space:nowrap;}
+  .sum .strike{color:#888;text-decoration:line-through;}
+  .sum .save{color:var(--olive-dark);font-weight:800;}
+  .sum .total td{border-top:2px solid var(--ink);padding-top:14px;font-weight:900;font-size:18px;}
+  .sum .total td:last-child{font-size:24px;color:var(--olive-dark);}
+
+  .btn{display:block;width:100%;text-align:center;background:var(--olive);color:#fff;font:inherit;font-weight:900;font-size:18px;padding:19px 16px;border-radius:14px;border:2px solid var(--ink);box-shadow:0 6px 0 var(--ink);cursor:pointer;margin-top:18px;}
+  .btn:hover{background:var(--olive-dark);}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink);}
+  .btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px;}
+  .note{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0;}
+
+  footer{text-align:center;font-size:13px;color:#666;padding:26px 20px 34px;}
+
+  .modal{position:fixed;inset:0;background:rgba(17,17,17,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:50;}
+  .modal.open{display:flex;}
+  .box{background:#fff;border:2px solid var(--ink);border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 16px 36px rgba(17,17,17,.3);}
+  .box .ic{width:60px;height:60px;border-radius:50%;background:var(--olive-soft);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px;color:var(--olive-dark);font-weight:900;}
+  .box h3{font-size:21px;margin:0 0 8px;}
+  .box p{margin:0 0 10px;color:#333;font-size:15px;}
+  .box .btn{margin-top:14px;font-size:16px;padding:15px;}
+  .box .link{display:inline-block;margin-top:14px;color:var(--olive-dark);font-weight:800;font-size:14px;}
+</style>
+</head>
+<body>
+
+<div class="demo">Halaman demo portofolio: <b>tidak ada pembayaran</b> dan data tidak dikirim ke mana pun.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="images/logo-mark.png" alt="Logo brand D">Prompt Kelarin Tugas</a>
+    <a class="back" href="index.html">&larr; Kembali</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Satu langkah lagi buat <span style="color:var(--olive)">kelarin tugas lu</span></h1>
+  <p class="sub">Isi data, pilih cara bayar, selesai.</p>
+
+  <section class="card" aria-labelledby="h-order">
+    <div class="card-h" id="h-order"><span class="step">1</span>Pesanan lu</div>
+    <div class="card-b">
+      <div class="product">
+        <img src="images/cover.webp" onerror="this.onerror=null;this.src='https://cdn.scalev.com/uploads/1784417922/zK11eWfCRE_sVoTbZWCjtA/1784417921621-Copy-of-Yellow-and-Black-Bold-Motivational-Wattpad-Book-Cover-(3).webp'" alt="Prompt Kelarin Tugas">
+        <div>
+          <h2>Prompt Kelarin Tugas</h2>
+          <p>4 prompt + 3 bonus, produk digital</p>
+        </div>
+      </div>
+      <ul class="items">
+        <li><span><span class="chk">&#10003;</span>Kumpulan Prompt Kelarin Tugas (4 prompt)</span><span class="v">Rp95.000</span></li>
+        <li><span><span class="chk">&#10003;</span>Bonus #1: Tracker Tugas</span><span class="v">Rp50.000</span></li>
+        <li><span><span class="chk">&#10003;</span>Bonus #2: Prompt Belajar Apapun</span><span class="v">Rp30.000</span></li>
+        <li><span><span class="chk">&#10003;</span>Bonus #3: 15+ Template PPT Canva Premium</span><span class="v">Rp150.000</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <form id="co" novalidate>
+    <section class="card" aria-labelledby="h-data">
+      <div class="card-h" id="h-data"><span class="step">2</span>Data pembeli</div>
+      <div class="card-b">
+        <div class="field" id="f-name">
+          <label for="name">Nama lengkap</label>
+          <input id="name" type="text" autocomplete="name" placeholder="Nama lu">
+          <div class="err">Nama belum diisi.</div>
+        </div>
+        <div class="field" id="f-email">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" placeholder="nama@email.com">
+          <div class="hint">Link produk dikirim ke email ini.</div>
+          <div class="err">Format email belum benar.</div>
+        </div>
+        <div class="field" id="f-wa" style="margin-bottom:0">
+          <label for="wa">Nomor WhatsApp</label>
+          <input id="wa" type="tel" autocomplete="tel" inputmode="numeric" placeholder="08xxxxxxxxxx">
+          <div class="err">Nomor WhatsApp belum benar.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-pay">
+      <div class="card-h" id="h-pay"><span class="step">3</span>Cara bayar</div>
+      <div class="card-b">
+        <div class="pay" role="radiogroup" aria-labelledby="h-pay">
+          <label class="opt"><input type="radio" name="pay" value="QRIS" checked><span class="dot"></span><span><b>QRIS</b><span class="d">Scan pakai aplikasi bank atau e-wallet</span></span></label>
+          <label class="opt"><input type="radio" name="pay" value="Transfer bank"><span class="dot"></span><span><b>Transfer bank</b><span class="d">Lewat virtual account</span></span></label>
+          <label class="opt"><input type="radio" name="pay" value="E-wallet"><span class="dot"></span><span><b>E-wallet</b><span class="d">Bayar dari saldo e-wallet</span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-sum">
+      <div class="card-h" id="h-sum"><span class="step">4</span>Ringkasan</div>
+      <div class="card-b">
+        <table class="sum">
+          <tr><td>Total nilai</td><td class="strike">Rp325.000</td></tr>
+          <tr><td>Diskon 85%</td><td class="save">&minus;Rp276.000</td></tr>
+          <tr class="total"><td>Total bayar</td><td>Rp49.000</td></tr>
+        </table>
+        <button class="btn" type="submit">Bayar Sekarang, Rp49.000</button>
+        <p class="note">Ini halaman demo. Tombol ini tidak memproses pembayaran.</p>
+      </div>
+    </section>
+  </form>
+</main>
+
+<footer>&copy; Prompt Kelarin Tugas. Semua hak dilindungi.</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="box">
+    <div class="ic">&#10003;</div>
+    <h3 id="m-title">Ini versi demo</h3>
+    <p id="m-text">Halaman checkout ini dibuat untuk portofolio. Pesanan tidak diproses, tidak ada pembayaran, dan data yang lu isi tidak dikirim ke mana pun.</p>
+    <button class="btn" type="button" id="m-close">Oke, paham</button>
+    <a class="link" href="index.html">Kembali ke landing page</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('co'),modal=document.getElementById('modal');
+  function check(id,ok){var f=document.getElementById(id);f.classList.toggle('bad',!ok);return ok;}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('name').value.trim();
+    var email=document.getElementById('email').value.trim();
+    var wa=document.getElementById('wa').value.replace(/[\s-]/g,'');
+    var ok=[check('f-name',name.length>1),check('f-email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)),check('f-wa',/^(\+?62|0)8\d{7,12}$/.test(wa))];
+    if(ok.indexOf(false)>-1){var first=form.querySelector('.field.bad input');if(first)first.focus();return;}
+    var pay=form.querySelector('input[name=pay]:checked').value;
+    document.getElementById('m-text').textContent='Halaman checkout ini dibuat untuk portofolio. Pesanan Prompt Kelarin Tugas lewat '+pay+' tidak diproses, tidak ada pembayaran, dan data yang lu isi tidak dikirim ke mana pun.';
+    modal.classList.add('open');document.getElementById('m-close').focus();
+  });
+  ['name','email','wa'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){this.parentNode.classList.remove('bad');});});
+  function close(){modal.classList.remove('open');}
+  document.getElementById('m-close').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+</body>
+</html>
